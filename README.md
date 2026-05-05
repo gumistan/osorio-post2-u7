@@ -17,3 +17,11 @@ En este paso se evitó el uso de interrupciones de video, escribiendo directamen
 * **Segmento B800h:** Es el área de memoria donde se mapean los caracteres en modo texto 80x25. Cada celda de la pantalla usa 2 bytes: uno para el ASCII y otro para el atributo (color).
 * **Cálculo de Offset:** Se aplicó la fórmula `(fila * 80 + columna) * 2` para determinar la dirección exacta de memoria de cada carácter.
 * **Manipulación de Registros de Segmento:** Se utilizó el registro `ES` (Extra Segment) para direccionar el segmento `0B800h`, permitiendo el acceso a la memoria de video mediante `mov [es:di], valor`.
+
+## Paso 3: Rellenar una Región de Pantalla con REP STOSW
+Se implementó una técnica de escritura masiva en memoria de video para mejorar la eficiencia del renderizado.
+
+### Detalles Técnicos:
+* **Instrucción STOSW:** Almacena el contenido del registro `AX` en la dirección `ES:DI` e incrementa automáticamente `DI` en 2 bytes.
+* **Prefijo REP:** Utilizado junto con el contador `CX` para repetir la operación 2000 veces, permitiendo limpiar o pintar la pantalla completa (80x25) en un solo ciclo lógico.
+* **Instrucciones de Cadena:** Se integró `LODSB` para leer la cadena de texto y `STOSW` para escribirla, demostrando un manejo avanzado de punteros y memoria.
