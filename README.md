@@ -25,3 +25,11 @@ Se implementó una técnica de escritura masiva en memoria de video para mejorar
 * **Instrucción STOSW:** Almacena el contenido del registro `AX` en la dirección `ES:DI` e incrementa automáticamente `DI` en 2 bytes.
 * **Prefijo REP:** Utilizado junto con el contador `CX` para repetir la operación 2000 veces, permitiendo limpiar o pintar la pantalla completa (80x25) en un solo ciclo lógico.
 * **Instrucciones de Cadena:** Se integró `LODSB` para leer la cadena de texto y `STOSW` para escribirla, demostrando un manejo avanzado de punteros y memoria.
+
+## Paso 4: Mini Editor (Integración INT 16h + B800h)
+Se desarrolló un editor de texto de una sola línea que interactúa directamente con el hardware sin utilizar servicios de salida del BIOS.
+
+### Aspectos Destacados:
+* **Interacción en Tiempo Real:** El programa utiliza un bucle de lectura con la `INT 16h` para capturar la entrada del usuario de forma inmediata.
+* **Cálculo Dinámico de Memoria:** Se implementó la lógica matemática para convertir coordenadas (fila 12, columna variable) en un offset de memoria real dentro del segmento `B800h` mediante instrucciones `IMUL` y `SHL`.
+* **Control de Flujo:** El editor incluye una validación para finalizar la ejecución al presionar la tecla **Enter** (`0Dh`) y gestiona el retorno del cursor al inicio de la línea al alcanzar el límite de 80 columnas.
